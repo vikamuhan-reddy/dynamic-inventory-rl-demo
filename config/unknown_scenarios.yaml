@@ -1,0 +1,118 @@
+# Out-of-Distribution / Unknown Scenarios for Live Generalization Testing
+# NONE of these scenarios appear in PPO training (config/default.yaml: training.train_scenarios),
+# baseline validation tuning (S* = 260), or the held-out 6-scenario benchmark (config/scenarios.yaml).
+# All lead times remain within environment.max_lead_time (10 days) so the exact same
+# 14-feature observation space, 11 discrete actions, and simulator dynamics apply.
+
+scenarios:
+  ood_double_shock_crisis:
+    display_name: "Double Demand Shock & Extreme Delays"
+    description: "Two intense demand surges combined with severe supplier delays extending past the 7-day training maximum and elevated shortage penalties."
+    unseen_challenge: "Double surge pattern (never seen in training) + lead times up to 9 days (training max: 7d) + shortage cost 14.0/u."
+    demand:
+      type: "double_surge"
+      mean: 38.0
+      std: 9.0
+      surge1_start_day: 30
+      surge1_end_day: 50
+      surge1_mean: 88.0
+      surge1_std: 16.0
+      surge2_start_day: 110
+      surge2_end_day: 145
+      surge2_mean: 95.0
+      surge2_std: 18.0
+    lead_time:
+      values: [5, 6, 7, 8, 9]
+      probabilities: [0.15, 0.25, 0.25, 0.20, 0.15]
+    storage_capacity: 220.0
+    costs:
+      shortage_cost_per_unit: 14.0
+
+  ood_demand_crash_and_rebound:
+    display_name: "Demand Crash & Sharp Rebound"
+    description: "Sudden market demand collapse followed by an abrupt high-volume rebound, testing both overstock avoidance and rapid ramp-up."
+    unseen_challenge: "Near-zero demand regime (mean 10/day for 60 days) jumping directly to mean 78/day with tighter storage (200) and higher holding/overflow costs."
+    demand:
+      type: "changing"
+      phases:
+        - start_day: 0
+          end_day: 40
+          mean: 40.0
+          std: 8.0
+          amplitude: 0.0
+          period: 40.0
+        - start_day: 40
+          end_day: 100
+          mean: 10.0
+          std: 4.0
+          amplitude: 0.0
+          period: 40.0
+        - start_day: 100
+          end_day: 180
+          mean: 78.0
+          std: 18.0
+          amplitude: 0.0
+          period: 40.0
+    lead_time:
+      values: [2, 3, 4]
+      probabilities: [0.50, 0.30, 0.20]
+    storage_capacity: 200.0
+    costs:
+      holding_cost_per_unit: 1.1
+      overflow_cost_per_unit: 4.5
+
+  ood_warehouse_bottleneck_shock:
+    display_name: "Extreme Storage Crunch & Cost Spike"
+    description: "Severe warehouse capacity squeeze below any training scenario, paired with higher volatile demand and steep holding, overflow, and shortage penalties."
+    unseen_challenge: "Storage capacity 90 units (training minimum: 120) + overflow 10.0/u + holding 2.0/u + shortage 15.0/u + higher volatile demand (48±16)."
+    demand:
+      type: "normal"
+      mean: 48.0
+      std: 16.0
+    lead_time:
+      values: [2, 3, 4, 5]
+      probabilities: [0.25, 0.35, 0.20, 0.20]
+    storage_capacity: 90.0
+    costs:
+      fixed_order_cost: 60.0
+      unit_order_cost: 2.2
+      holding_cost_per_unit: 2.0
+      shortage_cost_per_unit: 15.0
+      overflow_cost_per_unit: 10.0
+
+  ood_disruption_blackout:
+    display_name: "Severe Lead-Time Disruption (6–10 Days)"
+    description: "Moderate demand paired with an extreme supply-chain delay regime where every order takes 6 to 10 days to arrive."
+    unseen_challenge: "Lead times shifted to [6..10] days (mean 7.90d vs training delay max 5.15d), hitting the maximum 10-day pipeline horizon."
+    demand:
+      type: "normal"
+      mean: 42.0
+      std: 11.0
+    lead_time:
+      values: [6, 7, 8, 9, 10]
+      probabilities: [0.15, 0.25, 0.25, 0.25, 0.10]
+    storage_capacity: 260.0
+    costs:
+      shortage_cost_per_unit: 11.0
+
+  ood_extreme_volatility_drift:
+    display_name: "High-Volatility Cyclical Chaos"
+    description: "Large rapid sinusoidal demand swings spanning the entire 180-day horizon under wide-variance lead times (1–8 days)."
+    unseen_challenge: "Full-episode high-amplitude wave (45 ± 35, period 30d, std 15) + extreme lead-time variance (1–8 days) + capacity 180."
+    demand:
+      type: "changing"
+      phases:
+        - start_day: 0
+          end_day: 180
+          mean: 45.0
+          std: 15.0
+          amplitude: 35.0
+          period: 30.0
+    lead_time:
+      values: [1, 2, 4, 6, 8]
+      probabilities: [0.20, 0.20, 0.20, 0.20, 0.20]
+    storage_capacity: 180.0
+    costs:
+      holding_cost_per_unit: 0.9
+      shortage_cost_per_unit: 11.0
+      overflow_cost_per_unit: 5.0

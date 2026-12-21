@@ -1,0 +1,15 @@
+Comparison,Scope,Paired Episodes,PPO Mean Cost,Baseline Mean Cost,Mean Paired Diff (PPO - Baseline),Pct Diff (%),95% Bootstrap CI Low,95% Bootstrap CI High,95% t-CI Low,95% t-CI High,Paired t-stat,p-value
+ppo_minus_fixed_base_stock,overall,180,34702.63,88722.8,-54020.17,-60.89,-67206.61,-41519.66,-66984.44,-41055.9,-8.222,3.9384e-14
+ppo_minus_tuned_order_up_to,overall,180,34702.63,58172.11,-23469.48,-40.34,-28030.75,-19313.57,-27829.97,-19108.99,-10.621,9.5988e-21
+ppo_minus_fixed_base_stock,normal_demand,30,21719.16,22400.51,-681.35,-3.04,-787.89,-563.38,-799.96,-562.75,-11.749,1.5105e-12
+ppo_minus_fixed_base_stock,sudden_demand_surge,30,25471.61,44038.67,-18567.05,-42.16,-19341.92,-17812.18,-19399.85,-17734.26,-45.598,1.5063e-28
+ppo_minus_fixed_base_stock,supplier_delays,30,26568.41,83121.51,-56553.09,-68.04,-58924.51,-54208.81,-59082.93,-54023.25,-45.72,1.3956e-28
+ppo_minus_fixed_base_stock,changing_demand,30,23421.63,31908.93,-8487.31,-26.6,-9279.35,-7662.49,-9349.52,-7625.09,-20.132,1.3729e-18
+ppo_minus_fixed_base_stock,compound_stress,30,71196.91,316148.95,-244952.04,-77.48,-249383.18,-240672.83,-249718.06,-240186.02,-105.116,5.3389e-39
+ppo_minus_fixed_base_stock,limited_storage_cost_shift,30,39838.04,34718.21,5119.83,14.75,3943.91,6276.07,3884.67,6354.99,8.478,2.4284e-09
+ppo_minus_tuned_order_up_to,normal_demand,30,21719.16,33041.63,-11322.47,-34.27,-11443.95,-11193.13,-11455.37,-11189.56,-174.236,2.3604e-45
+ppo_minus_tuned_order_up_to,sudden_demand_surge,30,25471.61,35012.73,-9541.11,-27.25,-10000.97,-9077.07,-10028.65,-9053.57,-40.025,6.2352e-27
+ppo_minus_tuned_order_up_to,supplier_delays,30,26568.41,25180.79,1387.63,5.51,894.36,1870.35,864.69,1910.56,5.427,7.7436e-06
+ppo_minus_tuned_order_up_to,changing_demand,30,23421.63,32422.99,-9001.37,-27.76,-9223.33,-8767.68,-9245.49,-8757.24,-75.412,7.8536e-35
+ppo_minus_tuned_order_up_to,compound_stress,30,71196.91,157426.52,-86229.61,-54.77,-90129.41,-82407.36,-90307.51,-82151.7,-43.248,6.8410e-28
+ppo_minus_tuned_order_up_to,limited_storage_cost_shift,30,39838.04,65948.01,-26109.97,-39.59,-27199.46,-24977.27,-27332.27,-24887.67,-43.689,5.1185e-28

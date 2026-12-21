@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+gymnasium>=0.29
+stable-baselines3>=2.2
+torch>=2.1
+matplotlib>=3.8
+altair>=5.0
+streamlit>=1.30
+pyyaml>=6.0
+pytest>=8.0

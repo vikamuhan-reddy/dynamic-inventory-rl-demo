@@ -1,0 +1,4 @@
+Policy,Episodes,Failed Episodes,Mean Cost,Std Cost,Median Cost,Mean Fulfillment (%),Mean Backlog (units),Mean Final Backlog (units),Mean Ordering Cost,Mean Holding Cost,Mean Shortage Cost,Mean Overflow Cost
+PPO Agent,180,0,34702.63,17700.17,25893.1,99.96,6.19,3.38,14353.59,8883.62,11043.42,422.0
+Fixed Base-Stock,180,0,88722.8,103972.53,39683.2,99.63,39.02,30.51,18656.81,3680.75,66385.23,0.0
+Tuned Order-Up-To,180,0,58172.11,46591.31,33224.1,99.94,13.05,5.64,18811.81,13200.37,23302.8,2857.13

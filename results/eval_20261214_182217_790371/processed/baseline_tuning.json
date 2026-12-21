@@ -1,0 +1,130 @@
+{
+  "policy_name": "tuned_order_up_to",
+  "tuning_metric": "mean_cost",
+  "selected_target": 260.0,
+  "best_validation_mean_cost": 56591.74888888889,
+  "validation_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014
+  ],
+  "tuning_scenarios": [
+    "normal_demand",
+    "sudden_demand_surge",
+    "supplier_delays",
+    "changing_demand",
+    "compound_stress",
+    "limited_storage_cost_shift"
+  ],
+  "n_validation_episodes_per_candidate": 90,
+  "candidate_results": [
+    {
+      "target_level": 80.0,
+      "mean_cost": 167668.82,
+      "std_cost": 134184.64036219547,
+      "mean_fulfillment_rate": 98.993646512532,
+      "mean_backlog": 89.26623456790124,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 100.0,
+      "mean_cost": 139825.93333333332,
+      "std_cost": 130973.70932426593,
+      "mean_fulfillment_rate": 99.27128219298375,
+      "mean_backlog": 72.05277777777778,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 120.0,
+      "mean_cost": 115939.9177777778,
+      "std_cost": 121620.08229171859,
+      "mean_fulfillment_rate": 99.47781710250534,
+      "mean_backlog": 57.076851851851856,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 140.0,
+      "mean_cost": 99214.49333333332,
+      "std_cost": 111686.5574423982,
+      "mean_fulfillment_rate": 99.60801370872994,
+      "mean_backlog": 46.26580246913581,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 160.0,
+      "mean_cost": 85967.73777777776,
+      "std_cost": 100443.61113146802,
+      "mean_fulfillment_rate": 99.70342935828812,
+      "mean_backlog": 37.32604938271605,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 180.0,
+      "mean_cost": 75467.1377777778,
+      "std_cost": 88510.61527866712,
+      "mean_fulfillment_rate": 99.7849238757834,
+      "mean_backlog": 29.88537037037037,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 200.0,
+      "mean_cost": 67264.69111111111,
+      "std_cost": 76390.23191027904,
+      "mean_fulfillment_rate": 99.85257015996066,
+      "mean_backlog": 23.752469135802468,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 220.0,
+      "mean_cost": 61256.65555555557,
+      "std_cost": 64472.27667095529,
+      "mean_fulfillment_rate": 99.9008456447324,
+      "mean_backlog": 18.817098765432096,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 240.0,
+      "mean_cost": 57691.84888888889,
+      "std_cost": 53182.46521008031,
+      "mean_fulfillment_rate": 99.93068882468647,
+      "mean_backlog": 14.95716049382716,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 260.0,
+      "mean_cost": 56591.74888888889,
+      "std_cost": 43564.24417044932,
+      "mean_fulfillment_rate": 99.95418687070583,
+      "mean_backlog": 12.015740740740739,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 280.0,
+      "mean_cost": 57439.96222222223,
+      "std_cost": 37272.28181659443,
+      "mean_fulfillment_rate": 99.97603325269435,
+      "mean_backlog": 9.754135802469134,
+      "n_episodes": 90.0
+    },
+    {
+      "target_level": 300.0,
+      "mean_cost": 59813.451111111106,
+      "std_cost": 35882.30195467325,
+      "mean_fulfillment_rate": 99.98780084991463,
+      "mean_backlog": 8.026358024691358,
+      "n_episodes": 90.0
+    }
+  ]
+}

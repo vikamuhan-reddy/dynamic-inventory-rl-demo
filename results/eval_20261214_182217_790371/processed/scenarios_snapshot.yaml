@@ -1,0 +1,147 @@
+scenarios:
+  normal_demand:
+    display_name: Normal Demand
+    description: Stationary baseline operating demand with reliable short supplier
+      lead times.
+    demand:
+      type: normal
+      mean: 35.0
+      std: 8.0
+    lead_time:
+      values:
+      - 2
+      - 3
+      probabilities:
+      - 0.9
+      - 0.1
+    storage_capacity: 260.0
+    costs: {}
+  sudden_demand_surge:
+    display_name: Sudden Demand Surge
+    description: Baseline demand with a sharp temporary surge window mid-episode.
+    demand:
+      type: surge
+      mean: 35.0
+      std: 8.0
+      surge_start_day: 60
+      surge_end_day: 90
+      surge_mean: 80.0
+      surge_std: 15.0
+    lead_time:
+      values:
+      - 2
+      - 3
+      probabilities:
+      - 0.9
+      - 0.1
+    storage_capacity: 260.0
+    costs: {}
+  supplier_delays:
+    display_name: Supplier Delays
+    description: Normal demand paired with longer and more variable supplier lead
+      times.
+    demand:
+      type: normal
+      mean: 35.0
+      std: 8.0
+    lead_time:
+      values:
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      probabilities:
+      - 0.15
+      - 0.25
+      - 0.3
+      - 0.2
+      - 0.1
+    storage_capacity: 260.0
+    costs: {}
+  changing_demand:
+    display_name: Changing Demand
+    description: Non-stationary demand featuring step regime changes and cyclical
+      drift.
+    demand:
+      type: changing
+      phases:
+      - start_day: 0
+        end_day: 60
+        mean: 25.0
+        std: 6.0
+        amplitude: 0.0
+        period: 40.0
+      - start_day: 60
+        end_day: 120
+        mean: 55.0
+        std: 12.0
+        amplitude: 0.0
+        period: 40.0
+      - start_day: 120
+        end_day: 180
+        mean: 32.0
+        std: 9.0
+        amplitude: 16.0
+        period: 40.0
+    lead_time:
+      values:
+      - 2
+      - 3
+      probabilities:
+      - 0.85
+      - 0.15
+    storage_capacity: 260.0
+    costs: {}
+  compound_stress:
+    display_name: Compound Stress
+    description: Elevated volatile demand with a surge, delayed supplier lead times,
+      and higher shortage cost.
+    demand:
+      type: surge
+      mean: 45.0
+      std: 12.0
+      surge_start_day: 50
+      surge_end_day: 85
+      surge_mean: 85.0
+      surge_std: 18.0
+    lead_time:
+      values:
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      probabilities:
+      - 0.1
+      - 0.2
+      - 0.3
+      - 0.25
+      - 0.15
+    storage_capacity: 240.0
+    costs:
+      shortage_cost_per_unit: 10.0
+  limited_storage_cost_shift:
+    display_name: Limited Storage & Cost Shift
+    description: Restricted warehouse storage capacity combined with elevated holding,
+      overflow, shortage, and setup costs.
+    demand:
+      type: normal
+      mean: 38.0
+      std: 10.0
+    lead_time:
+      values:
+      - 2
+      - 3
+      - 4
+      probabilities:
+      - 0.6
+      - 0.3
+      - 0.1
+    storage_capacity: 120.0
+    costs:
+      fixed_order_cost: 50.0
+      unit_order_cost: 1.8
+      holding_cost_per_unit: 1.2
+      shortage_cost_per_unit: 12.0
+      overflow_cost_per_unit: 6.0

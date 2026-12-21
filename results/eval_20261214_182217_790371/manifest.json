@@ -1,0 +1,61 @@
+{
+  "run_id": "eval_20261214_182217_790371",
+  "evaluated_at_utc": "2026-12-14T18:22:30.215028+00:00",
+  "implementation_label": "new_provisional_implementation",
+  "scenarios": [
+    "normal_demand",
+    "sudden_demand_surge",
+    "supplier_delays",
+    "changing_demand",
+    "compound_stress",
+    "limited_storage_cost_shift"
+  ],
+  "n_test_seeds_per_scenario": 30,
+  "episodes_per_policy": 180,
+  "total_episodes": 540,
+  "failed_episodes": 0,
+  "policies": {
+    "ppo": {
+      "model_path": "C:\\Users\\ADMIN\\Downloads\\project\\models\\ppo_inventory.zip",
+      "model_metadata_path": "C:\\Users\\ADMIN\\Downloads\\project\\models\\ppo_inventory_metadata.json",
+      "training_seed": 42,
+      "training_seeds_count": 1,
+      "actual_timesteps": 251904
+    },
+    "fixed_base_stock": {
+      "target_level": 160.0
+    },
+    "tuned_order_up_to": {
+      "selected_target": 260.0,
+      "tuning_metadata_path": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\baseline_tuning.json"
+    }
+  },
+  "artifacts": {
+    "run_dir": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371",
+    "raw_episodes_csv": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\raw\\episode_results.csv",
+    "representative_trajectories_csv": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\raw\\representative_trajectories.csv",
+    "overall_metrics_csv": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\overall_metrics.csv",
+    "scenario_metrics_csv": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\scenario_metrics.csv",
+    "paired_cost_comparisons_csv": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\paired_cost_comparisons.csv",
+    "scenario_paired_comparisons_csv": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\scenario_paired_comparisons.csv",
+    "evaluation_seeds_json": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\evaluation_seeds.json",
+    "config_snapshot": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\config_snapshot.yaml",
+    "scenarios_snapshot": "C:\\Users\\ADMIN\\Downloads\\project\\results\\eval_20261214_182217_790371\\processed\\scenarios_snapshot.yaml"
+  },
+  "environment_versions": {
+    "python_version": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "gymnasium": "1.4.0",
+      "stable-baselines3": "2.9.2",
+      "torch": "2.15.0",
+      "matplotlib": "3.11.2",
+      "streamlit": "1.68.0",
+      "pyyaml": "6.0.4",
+      "pytest": "9.2.0"
+    }
+  }
+}

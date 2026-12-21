@@ -1,0 +1,62 @@
+{
+  "model_name": "ppo_inventory",
+  "model_path": "C:\\Users\\ADMIN\\Downloads\\project\\models\\ppo_inventory.zip",
+  "algorithm": "PPO",
+  "implementation_label": "new_provisional_implementation",
+  "trained_at_utc": "2026-12-14T18:22:17.774128+00:00",
+  "training_seed": 42,
+  "training_seeds_count": 1,
+  "episode_seed_start": 100000,
+  "train_scenarios": [
+    "normal_demand",
+    "sudden_demand_surge",
+    "supplier_delays",
+    "changing_demand",
+    "compound_stress",
+    "limited_storage_cost_shift"
+  ],
+  "total_timesteps_configured": 250000,
+  "actual_timesteps": 251904,
+  "episodes_completed": 1399,
+  "training_duration_seconds": 140.208,
+  "reward_scale": 100.0,
+  "ppo_hyperparameters": {
+    "policy": "MlpPolicy",
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      128,
+      128
+    ],
+    "eval_freq": 10000,
+    "n_eval_episodes": 6
+  },
+  "training_history_csv": "C:\\Users\\ADMIN\\Downloads\\project\\logs\\ppo_inventory_training_history.csv",
+  "validation_curve_csv": "C:\\Users\\ADMIN\\Downloads\\project\\logs\\ppo_inventory_validation_curve.csv",
+  "config_snapshot": "C:\\Users\\ADMIN\\Downloads\\project\\models\\ppo_inventory_config_snapshot.yaml",
+  "scenarios_snapshot": "C:\\Users\\ADMIN\\Downloads\\project\\models\\ppo_inventory_scenarios_snapshot.yaml",
+  "environment_versions": {
+    "python_version": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "gymnasium": "1.4.0",
+      "stable-baselines3": "2.9.2",
+      "torch": "2.15.0",
+      "matplotlib": "3.11.2",
+      "streamlit": "1.68.0",
+      "pyyaml": "6.0.4",
+      "pytest": "9.2.0"
+    }
+  }
+}

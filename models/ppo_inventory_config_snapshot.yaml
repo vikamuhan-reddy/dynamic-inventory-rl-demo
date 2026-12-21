@@ -1,0 +1,139 @@
+project:
+  name: Uncertainty-Aware Deep Reinforcement Learning for Dynamic Inventory Optimization
+  implementation_label: new_provisional_implementation
+  horizon: 180
+  state_features: 14
+action_space:
+  type: discrete
+  action_count: 11
+  minimum_order: 0
+  maximum_order: 200
+  order_step: 20
+environment:
+  initial_inventory: 100.0
+  initial_backlog: 0.0
+  max_lead_time: 10
+  excess_handling: penalty
+  observation_normalization:
+    inventory_scale: 300.0
+    demand_scale: 100.0
+    clip_abs: 50.0
+  default_costs:
+    fixed_order_cost: 40.0
+    unit_order_cost: 1.5
+    holding_cost_per_unit: 0.6
+    shortage_cost_per_unit: 8.0
+    overflow_cost_per_unit: 3.0
+  default_storage_capacity: 260.0
+baselines:
+  fixed_base_stock:
+    target_level: 160.0
+  order_up_to:
+    candidate_targets:
+    - 80
+    - 100
+    - 120
+    - 140
+    - 160
+    - 180
+    - 200
+    - 220
+    - 240
+    - 260
+    - 280
+    - 300
+    tuning_metric: mean_cost
+    validation_seeds:
+    - 1000
+    - 1001
+    - 1002
+    - 1003
+    - 1004
+    - 1005
+    - 1006
+    - 1007
+    - 1008
+    - 1009
+    - 1010
+    - 1011
+    - 1012
+    - 1013
+    - 1014
+training:
+  algorithm: PPO
+  total_timesteps: 250000
+  reward_scale: 100.0
+  seed: 42
+  episode_seed_start: 100000
+  train_scenarios:
+  - normal_demand
+  - sudden_demand_surge
+  - supplier_delays
+  - changing_demand
+  - compound_stress
+  - limited_storage_cost_shift
+  ppo:
+    policy: MlpPolicy
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    net_arch:
+    - 128
+    - 128
+    eval_freq: 10000
+    n_eval_episodes: 6
+evaluation:
+  seeds_per_scenario: 30
+  test_seeds:
+  - 2000
+  - 2001
+  - 2002
+  - 2003
+  - 2004
+  - 2005
+  - 2006
+  - 2007
+  - 2008
+  - 2009
+  - 2010
+  - 2011
+  - 2012
+  - 2013
+  - 2014
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  - 2027
+  - 2028
+  - 2029
+  scenarios:
+  - normal_demand
+  - sudden_demand_surge
+  - supplier_delays
+  - changing_demand
+  - compound_stress
+  - limited_storage_cost_shift
+  bootstrap_samples: 5000
+  confidence_level: 0.95
+  stats_seed: 9999
+outputs:
+  root: results
+  models: models
+  logs: logs
+  figure_dpi: 300

@@ -1,0 +1,19 @@
+Scenario,Policy,Episodes,Mean Cost,Std Cost,Median Cost,Mean Fulfillment (%),Mean Backlog (units),Mean Final Backlog (units)
+normal_demand,PPO Agent,30,21719.16,304.05,21608.5,100.0,0.17,0.23
+sudden_demand_surge,PPO Agent,30,25471.61,982.25,25389.3,100.0,1.2,0.0
+supplier_delays,PPO Agent,30,26568.41,1469.26,26581.5,100.0,4.36,0.0
+changing_demand,PPO Agent,30,23421.63,578.78,23267.0,100.0,0.62,0.23
+compound_stress,PPO Agent,30,71196.91,7501.62,69981.8,99.85,26.14,14.77
+limited_storage_cost_shift,PPO Agent,30,39838.04,2509.61,39367.4,99.93,4.67,5.03
+normal_demand,Fixed Base-Stock,30,22400.51,153.67,22402.4,100.0,0.12,0.03
+sudden_demand_surge,Fixed Base-Stock,30,44038.67,2253.92,44171.5,100.0,14.41,0.33
+supplier_delays,Fixed Base-Stock,30,83121.51,6989.08,81480.9,99.19,46.02,51.17
+changing_demand,Fixed Base-Stock,30,31908.93,2299.98,31965.7,100.0,6.68,0.2
+compound_stress,Fixed Base-Stock,30,316148.95,12299.14,316633.7,98.69,163.7,124.57
+limited_storage_cost_shift,Fixed Base-Stock,30,34718.21,2090.99,34226.2,99.9,3.17,6.77
+normal_demand,Tuned Order-Up-To,30,33041.63,130.02,33073.8,100.0,0.0,0.0
+sudden_demand_surge,Tuned Order-Up-To,30,35012.73,1042.78,34976.3,100.0,1.59,0.0
+supplier_delays,Tuned Order-Up-To,30,25180.79,1211.96,24925.9,99.95,1.72,2.87
+changing_demand,Tuned Order-Up-To,30,32422.99,164.3,32426.3,100.0,0.02,0.0
+compound_stress,Tuned Order-Up-To,30,157426.52,10790.24,158414.3,99.67,74.94,31.0
+limited_storage_cost_shift,Tuned Order-Up-To,30,65948.01,2457.12,65900.6,100.0,0.06,0.0
